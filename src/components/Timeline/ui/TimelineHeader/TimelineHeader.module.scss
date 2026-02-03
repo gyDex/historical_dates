@@ -1,0 +1,48 @@
+@use './../../_variables.scss' as *;
+
+.timeline-header {
+  display: flex;
+  gap: 78px;
+  justify-self: start;
+  margin-right: auto;
+  align-items: stretch;
+  position: relative;
+
+  padding-top: 0;
+  padding-left: 20px;
+
+  &__line {
+    display: none;
+  }
+
+  &__text-wrap {
+    max-width: 123px;
+  }
+
+  &__text {
+    color: $blue-steel;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.1;
+  }
+
+  @media screen and (min-width: $breakpoint-desktop) {
+    padding-top: 160px;
+    padding-left: 0;
+
+    &__line {
+      background: linear-gradient(to bottom, $blue-primary, $pink-primary);
+      align-self: stretch;
+      width: 5px;
+      display: block;
+    }
+
+    &__text-wrap {
+      max-width: 353px;
+    }
+
+    &__text {
+      font-size: 56px;
+    }
+  }
+}

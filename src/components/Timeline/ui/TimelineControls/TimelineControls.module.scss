@@ -1,0 +1,102 @@
+@use './../../_variables.scss' as *;
+
+.timeline-controls {
+  order: 1;
+  align-self: flex-start;
+  margin-left: 20px;
+  margin-top: 78px;
+  width: fit-content;
+
+  display: flex;
+  gap: 38.67px;
+
+  &__title {
+    font-weight: normal;
+    font-size: 14px;
+    color: $blue-steel;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  &__btn-container {
+    display: flex;
+    gap: 8px;
+  }
+
+  &__btn {
+    border: 1px solid $blue-steel;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__btn_disabled {
+    border-color: rgb(66, 86, 122, 0.5);
+  }
+
+  &__btn_disabled svg path {
+    stroke: rgb(66, 86, 122, 0.5);
+  }
+
+  &__btn-svg_desktop {
+    display: none;
+  }
+
+  &__btn-svg_mobile {
+    display: flex;
+  }
+
+  &__pagination {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  &__pagination-item {
+    background-color: rgb(66, 86, 122, 0.4);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  &__pagination-item_active {
+    background-color: rgb(66, 86, 122);
+  }
+
+  @media screen and (min-width: $breakpoint-desktop) {
+    order: 0;
+    margin-left: 80px;
+    margin-top: 0;
+
+    &__btn {
+      width: 50px;
+      height: 50px;
+    }
+
+    &__btn-container {
+      gap: 20px;
+    }
+
+    &__title {
+      margin-bottom: 20px;
+    }
+
+    &__btn-svg_desktop {
+      display: flex;
+    }
+
+    &__btn-svg_mobile {
+      display: none;
+    }
+
+    &__pagination {
+      display: none;
+    }
+  }
+}

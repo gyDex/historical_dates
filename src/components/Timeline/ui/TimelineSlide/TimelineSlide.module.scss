@@ -1,0 +1,49 @@
+@use './../../_variables.scss' as *;
+
+.timeline-slide {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    box-sizing: border-box;
+
+    height: 114px;
+    min-height: 114px;
+    width: auto;
+    
+    &__title {
+        width: fit-content;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.2;
+        font-family: 'BebasNeue';
+        color: $blue-primary;
+    }
+
+    &__description {
+        height: 100%;
+        flex-grow: 1;  
+        white-space: normal;     
+        overflow-wrap: break-word;
+        word-break: break-word;
+        height: 100%;
+        font-size: 14px;
+        font-style: normal;
+        color: $blue-steel;
+        line-height: 1.45;
+    }
+
+    @media screen and (min-width: $breakpoint-desktop) {
+        height: 135px;
+        min-height: 135px;
+
+        &__title {
+            width: fit-content;
+            font-size: 25px;
+        }
+
+        &__description {
+        font-size: 20px;
+        line-height: 30px;
+        }
+    }
+}

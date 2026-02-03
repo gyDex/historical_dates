@@ -1,10 +1,12 @@
-import { Timeline } from "./Timeline/Timeline";
+import { Timeline } from "./components/Timeline/Timeline";
+import { TimelineProvider } from "./context/TimelineContext";
 
 export default function App() {
   return (
     <>
-      <Timeline />
-      <Timeline /> {/* проверка независимости */}
+      <TimelineProvider>
+        <Timeline />
+      </TimelineProvider>
     </>
   );
 }

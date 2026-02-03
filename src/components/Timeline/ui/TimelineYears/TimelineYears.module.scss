@@ -1,0 +1,37 @@
+@use './../../_variables.scss' as *;
+
+.timeline-years {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+
+  &__wrap {
+    display: flex;
+    gap: 25px;
+  }
+
+  &__title {
+    font-weight: 700;
+    font-size: 56px;
+    line-height: 1.6;
+  }
+
+  &__title_right {
+    color: $blue-electric;
+  }
+
+  &__title_left {
+    color: $pink-primary;
+  }
+
+  @media screen and (min-width: $breakpoint-desktop) {
+    &__wrap {
+      gap: 85px;
+    }
+
+    &__title {
+      font-size: 200px;
+    }
+  }
+}

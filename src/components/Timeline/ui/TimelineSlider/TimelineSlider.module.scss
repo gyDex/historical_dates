@@ -1,0 +1,121 @@
+@use './../../_variables.scss' as *;
+
+.timeline-slider {
+    max-width: 100%;
+    display: flex;
+    justify-content: center;
+
+    height: fit-content;
+    width: auto;
+    padding: 0 24px;
+    box-sizing: border-box;
+    position: relative;
+
+    margin-left: 20px !important;
+    margin-right: 20px !important;
+
+    &__content {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        position: relative;
+    }
+
+    &-container {
+        width: 100%;
+        margin-top: 25px;
+    }
+
+    &__wrapper {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    &__next,
+    &__prev {
+        display: none;
+    }
+
+    &__next.swiper-button-disabled,
+    &__prev.swiper-button-disabled {
+        display: none !important;
+    }
+
+    &__title {
+        display: block;
+        font-size: 18px;
+        margin-left: 20px;
+        color: $blue-steel;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    &__line {
+        background-color: $gray-line;
+        width: calc(100% - 40px);
+        margin-inline: auto;
+        margin-bottom: 20px;
+        height: 1px;
+    }
+
+    :global(.swiper-button-next),
+    :global(.swiper-button-prev) {
+        display: none;
+    }
+
+    @media screen and (min-width:$breakpoint-desktop) {
+        margin-left: 80px !important;
+        margin-right: 160px !important;
+
+        &-container {
+            margin-top: 56px;
+        }
+
+        &__title {
+            display: none;
+        }
+
+        &__line {
+            display: none;
+        }
+
+        &__next,
+        &__prev {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        &__next { right: 40px; }
+        &__prev { left: 20px; }
+
+        &__even-slide {
+            min-width: 400px;
+        }
+
+        &__odd-slide {
+            max-width: 320px;
+        }
+
+        :global(.swiper-button-disabled) {
+            display: none !important;
+        }
+
+        :global(.swiper-button-next),
+        :global(.swiper-button-prev) {
+            display: flex;
+            border-radius: 50%;
+            background-color: white;
+            width: 40px;
+            height: 40px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+    }
+}

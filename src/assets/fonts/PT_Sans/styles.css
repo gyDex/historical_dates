@@ -1,0 +1,29 @@
+@font-face {
+  font-family: 'PT Sans';
+  src: url('./PTSans-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'PT Sans';
+  src: url('./PTSans-BoldItalic.woff') format('woff');
+  font-weight: 700;
+  style: 'italic';
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'PT Sans';
+  src: url('./PTSans-Italic.woff') format('woff');
+  font-weight: 400;
+  style: 'italic';
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'PT Sans';
+  src: url('./PTSans-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+}
