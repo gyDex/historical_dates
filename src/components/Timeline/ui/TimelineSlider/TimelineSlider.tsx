@@ -4,7 +4,7 @@ import gsap from 'gsap';
 import styles from './TimelineSlider.module.scss';
 import { TimelineSlide } from '../TimelineSlide/TimelineSlide';
 import { useTimeline } from '../../../../context/TimelineContext';
-import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import 'swiper/css';
 import 'swiper/css/navigation';
@@ -19,6 +19,7 @@ export const TimelineSlider = () => {
     const dates = useMemo(() => items[pendingIndex].dates, [pendingIndex]);
     
     const containerRef = useRef<HTMLDivElement | null>(null);
+
 
     useLayoutEffect(() => {
       if (!containerRef.current) return;

@@ -22,6 +22,24 @@ export const TimelineCircle = () => {
     titleRefs.current = items.map((_, i) => titleRefs.current[i] ?? null);
     
     useEffect(() => {
+        const currentTitle = titleRefs.current[selectedIndex];
+
+        gsap.to(currentTitle, {
+            opacity: 0,
+            duration: 0.5,
+            ease: "power1.out",
+            onComplete: () => {
+                setDisplayedIndex(selectedIndex);
+                gsap.to(currentTitle, {
+                    opacity: 1,
+                    duration: 0.8,
+                    ease: "power1.out",
+                });
+            }
+        })
+    }, [])
+    
+    useEffect(() => {
         handleSelect(selectedIndex)
     }, [selectedIndex])
 
@@ -39,9 +57,9 @@ export const TimelineCircle = () => {
         if (selectedIndex === displayedIndex) return;
 
         const currentTitle = titleRefs.current[selectedIndex];
+        
         if (!currentTitle) return;
              
-        
         const timeout =  setTimeout(() => gsap.to(currentTitle, {
             opacity: 0,
             duration: 0.5,
@@ -82,51 +100,50 @@ export const TimelineCircle = () => {
             className={styles['timeline-circle']}
             style={{ width: size, height: size }}
         >
+            <div
+                className={styles['timeline-circle__rotator']}
+                style={{
+                    transform: `rotate(${rotation - 60}deg)`,
+                    transition: 'transform 1s ease',
+                }}
+            >
+                {items.map((_, i) => {
+                    const angle = anglePerItem * i;
+                    const x = center + radius * Math.cos((angle * Math.PI) / 180);
+                    const y = center + radius * Math.sin((angle * Math.PI) / 180);
 
-        <div
-            className={styles['timeline-circle__rotator']}
-            style={{
-                transform: `rotate(${rotation - 60}deg)`,
-                transition: 'transform 1s ease',
-            }}
-        >
-            {items.map((_, i) => {
-                const angle = anglePerItem * i;
-                const x = center + radius * Math.cos((angle * Math.PI) / 180);
-                const y = center + radius * Math.sin((angle * Math.PI) / 180);
-
-                return (
-                    <div
-                        key={i}
-                        onClick={() => handleSelect(i)}
-                        className={`${styles['timeline-circle__item-wrapper']} ${
-                            selectedCircle === i &&
-                            styles['timeline-circle__item-wrapper_active']
-                        }`}
-                        style={{ left: x, top: y }}
-                    >
-                    <div className={styles['timeline-circle__item']}>
+                    return (
                         <div
-                            className={styles['timeline-circle__item-content']}
-                            style={{
-                                transform: `translate(-50%, -50%) rotate(${-rotation + 60}deg)`,
-                            }}
+                            key={i}
+                            onClick={() => handleSelect(i)}
+                            className={`${styles['timeline-circle__item-wrapper']} ${
+                                selectedCircle === i &&
+                                styles['timeline-circle__item-wrapper_active']
+                            }`}
+                            style={{ left: x, top: y }}
                         >
-                            <div className={styles['timeline-circle__item-number']}>
-                                {i + 1}
-                            </div>
+                        <div className={styles['timeline-circle__item']}>
                             <div
-                                ref={(el: any) => titleRefs.current[i] = el}
-                                className={styles['timeline-circle__title']}
+                                className={styles['timeline-circle__item-content']}
+                                style={{
+                                    transform: `translate(-50%, -50%) rotate(${-rotation + 60}deg)`,
+                                }}
                             >
-                                {historical_dates[displayedIndex].name}
+                                <div className={styles['timeline-circle__item-number']}>
+                                    {i + 1}
+                                </div>
+                                <div
+                                    ref={(el: any) => titleRefs.current[i] = el}
+                                    className={styles['timeline-circle__title']}
+                                >
+                                    {historical_dates[displayedIndex].name}
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    </div>
-                );
-            })}
-        </div>
+                        </div>
+                    );
+                })}
+            </div>
         </section>
     );
 };

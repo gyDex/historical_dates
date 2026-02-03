@@ -5,11 +5,17 @@ module.exports = {
   entry: './src/index.tsx',
   output: {
     path: path.resolve(__dirname, 'dist'),
-    filename: 'bundle.js',
+    filename: '[name].[contenthash].js', 
+    chunkFilename: '[name].[contenthash].js',
     clean: true
   },
   resolve: {
     extensions: ['.ts', '.tsx', '.js', '.scss']
+  },
+  optimization: {
+    splitChunks: {
+      chunks: 'all',
+    },
   },
   devServer: {
     port: 3000,
